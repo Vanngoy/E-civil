@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+
+{% block title %}Tableau de Bord - Mairie de Lubumbashi{% endblock %}
+
+{% block content %}
+<!-- Welcome Banner -->
+<div class="welcome-banner">
+    <div class="welcome-illustration"><i class="bi bi-building"></i></div>
+    <p class="welcome-sub mb-1 opacity-75">Vue d'ensemble de l'activité de l'État Civil</p>
+    <h1 class="welcome-greeting">Bonjour {{ user.first_name|default:user.username }},</h1>
+    <p class="welcome-sub">Toutes les statistiques clés de l'état civil sont rassemblées ici, en un seul endroit.</p>
+    <div class="welcome-actions d-flex gap-2 flex-wrap">
+        <a href="{% url 'citoyens:ajouter' %}" class="btn btn-light">
+            <i class="bi bi-person-plus-fill me-1"></i>Enregistrer un citoyen
+        </a>
+        <a href="{% url 'actes:ajouter_naissance' %}" class="btn btn-outline-light">
+            <i class="bi bi-baby-carriage-fill me-1"></i>Nouvelle naissance
+        </a>
+    </div>
+</div>
+
+<!-- Stat cards row -->
+<h5 class="section-title">Registres de l'État Civil</h5>
+<div class="stat-cards-row">
+    <a href="{% url 'citoyens:liste' %}" class="stat-card-mini">
+        <div class="icon-box icon-blue"><i class="bi bi-people-fill"></i></div>
+        <div class="stat-body">
+            <div class="stat-label">Citoyens</div>
+            <div class="stat-count">{{ total_citoyens }}</div>
+        </div>
+    </a>
+    <a href="{% url 'actes:liste_naissances' %}" class="stat-card-mini">
+        <div class="icon-box icon-green"><i class="bi bi-baby-carriage-fill"></i></div>
+        <div class="stat-body">
+            <div class="stat-label">Naissances</div>
+            <div class="stat-count">{{ total_naissances }}</div>
+        </div>
+    </a>
+    <a href="{% url 'actes:liste_residences' %}" class="stat-card-mini">
+        <div class="icon-box icon-cyan"><i class="bi bi-house-door-fill"></i></div>
+        <div class="stat-body">
+            <div class="stat-label">Résidences</div>
+            <div class="stat-count">{{ total_residences }}</div>
+        </div>
+    </a>
+    <a href="{% url 'actes:liste_deces' %}" class="stat-card-mini">
+        <div class="icon-box icon-orange"><i class="bi bi-heartbreak-fill"></i></div>
+        <div class="stat-body">
+            <div class="stat-label">Décès</div>
+            <div class="stat-count">{{ total_deces }}</div>
+        </div>
+    </a>
+    <a href="{% url 'actes:liste_mariages' %}" class="stat-card-mini">
+        <div class="icon-box icon-pink"><i class="bi bi-suit-heart-fill"></i></div>
+        <div class="stat-body">
+            <div class="stat-label">Mariages</div>
+            <div class="stat-count">{{ total_mariages }}</div>
+        </div>
+    </a>
+</div>
+
+<!-- Chart + Table -->
+<div class="row g-3 mb-4">
+    <div class="col-lg-5">
+        <div class="card h-100">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <div>
+                    <h6 class="mb-0 fw-bold">Naissances par mois</h6>
+                    <small class="text-muted">Statistiques des derniers mois</small>
+                </div>
+                <i class="bi bi-bar-chart-fill text-primary"></i>
+            </div>
+            <div class="card-body">
+                <div class="chart-wrapper">
+                    <canvas id="chartNaissances"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="card h-100">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <div>
+                    <h6 class="mb-0 fw-bold">Derniers actes enregistrés</h6>
+                    <small class="text-muted">Suivi des enregistrements récents</small>
+                </div>
+                <i class="bi bi-journal-text text-primary"></i>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Numéro</th>
+                                <th>Nom</th>
+                                <th>Date</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in derniers_actes %}
+                            <tr>
+                                <td>
+                                    {% if item.type == 'Naissance' %}
+                                    <span class="status-dot dot-success">{{ item.type }}</span>
+                                    {% elif item.type == 'Résidence' %}
+                                    <span class="status-dot dot-info">{{ item.type }}</span>
+                                    {% elif item.type == 'Décès' %}
+                                    <span class="status-dot dot-warning">{{ item.type }}</span>
+                                    {% elif item.type == 'Mariage' %}
+                                    <span class="status-dot dot-danger">{{ item.type }}</span>
+                                    {% endif %}
+                                </td>
+                                <td><strong>{{ item.objet.numero }}</strong></td>
+                                <td>{{ item.objet.nom }} {{ item.objet.prenom|default:"" }}</td>
+                                <td class="text-muted">{{ item.objet.date_creation|date:"d/m/Y" }}</td>
+                                <td>
+                                    {% if item.type == 'Naissance' %}
+                                    <a href="{% url 'actes:detail_naissance' item.objet.pk %}" class="btn-icon" title="Voir"><i class="bi bi-three-dots"></i></a>
+                                    {% elif item.type == 'Résidence' %}
+                                    <a href="{% url 'actes:detail_residence' item.objet.pk %}" class="btn-icon" title="Voir"><i class="bi bi-three-dots"></i></a>
+                                    {% elif item.type == 'Décès' %}
+                                    <a href="{% url 'actes:detail_deces' item.objet.pk %}" class="btn-icon" title="Voir"><i class="bi bi-three-dots"></i></a>
+                                    {% elif item.type == 'Mariage' %}
+                                    <a href="{% url 'actes:detail_mariage' item.objet.pk %}" class="btn-icon" title="Voir"><i class="bi bi-three-dots"></i></a>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">Aucun acte enregistré pour le moment.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('chartNaissances');
+    if (ctx) {
+        const data = [
+            {% for item in naissances_par_mois %}
+            { mois: "{{ item.mois|date:'M Y' }}", count: {{ item.count }} }{% if not forloop.last %},{% endif %}
+            {% endfor %}
+        ].reverse();
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: data.map(d => d.mois),
+                datasets: [{
+                    label: 'Naissances',
+                    data: data.map(d => d.count),
+                    backgroundColor: 'rgba(59, 111, 245, 0.15)',
+                    borderColor: 'rgba(59, 111, 245, 1)',
+                    borderWidth: 2,
+                    borderRadius: 10,
+                    barPercentage: 0.55
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { stepSize: 1, font: { family: 'Inter', weight: 500 } },
+                        grid: { color: 'rgba(0,0,0,0.04)' }
+                    },
+                    x: {
+                        ticks: { font: { family: 'Inter', weight: 500 } },
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

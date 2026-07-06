@@ -1,0 +1,20 @@
+<div class="doc-pied">
+    <p class="doc-fait">Fait à {{ ville|default:"Lubumbashi" }}, le {% firstof acte.date_delivrance acte.date_creation acte.date_mariage as date_doc %}{{ date_doc|date:"d/m/Y" }}</p>
+    <div class="doc-signature">
+        <p class="doc-signature-label">L'Officier de l'État Civil</p>
+        {% if pdf_mode and signature %}
+        <img src="file://{{ signature }}" alt="Signature" class="doc-img-signature">
+        {% elif signature_bourgmestre %}
+        <img src="{{ signature_bourgmestre }}" alt="Signature" class="doc-img-signature">
+        {% endif %}
+        {% if pdf_mode and tampon %}
+        <img src="file://{{ tampon }}" alt="Tampon" class="doc-img-tampon">
+        {% elif tampon_mairie %}
+        <img src="{{ tampon_mairie }}" alt="Tampon" class="doc-img-tampon">
+        {% endif %}
+        <p class="doc-signature-nom">=/= {{ agent_nom|upper }} =/=</p>
+    </div>
+    {% if acte.numero %}
+    <p class="doc-numero-ref">Réf. N° {{ acte.numero }}</p>
+    {% endif %}
+</div>

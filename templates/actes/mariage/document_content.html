@@ -1,0 +1,45 @@
+{% include 'actes/partials/doc_entete.html' %}
+
+<h1 class="doc-titre">Acte de Mariage</h1>
+
+<div class="doc-corps">
+    <p>
+        Je soussigné(e) <span class="doc-valeur">{{ agent_nom }}</span>, Officier de l'État Civil
+        du <span class="doc-valeur">{{ nom_mairie|default:"Hôtel de Ville de Lubumbashi" }}</span>,
+        certifie que le mariage a été célébré entre :
+    </p>
+
+    <div class="doc-section">
+        <p><strong>ÉPOUX — Nom :</strong> <span class="doc-valeur">{{ acte.epoux_nom }}</span> &nbsp; <strong>Postnom :</strong> <span class="doc-valeur">{{ acte.epoux_postnom }}</span> &nbsp; <strong>Prénom :</strong> <span class="doc-valeur">{{ acte.epoux_prenom }}</span></p>
+        <p><strong>Né le :</strong> <span class="doc-valeur">{{ acte.epoux_date_naissance|date:"d/m/Y" }}</span> à <span class="doc-valeur">{{ acte.epoux_lieu_naissance }}</span></p>
+        <p><strong>Profession :</strong> <span class="doc-valeur">{{ acte.epoux_profession|default:"—" }}</span> &nbsp; <strong>Nationalité :</strong> <span class="doc-valeur">{{ acte.epoux_nationalite }}</span></p>
+        <p><strong>Fils de :</strong> <span class="doc-valeur">{{ acte.epoux_nom_pere }}</span> et <span class="doc-valeur">{{ acte.epoux_nom_mere }}</span></p>
+        <p><strong>Adresse :</strong> <span class="doc-valeur">{{ acte.epoux_adresse }}</span></p>
+    </div>
+
+    <p class="doc-no-indent text-center" style="text-align:center; font-weight:700; margin: 1rem 0;">ET</p>
+
+    <div class="doc-section">
+        <p><strong>ÉPOUSE — Nom :</strong> <span class="doc-valeur">{{ acte.epouse_nom }}</span> &nbsp; <strong>Postnom :</strong> <span class="doc-valeur">{{ acte.epouse_postnom }}</span> &nbsp; <strong>Prénom :</strong> <span class="doc-valeur">{{ acte.epouse_prenom }}</span></p>
+        <p><strong>Née le :</strong> <span class="doc-valeur">{{ acte.epouse_date_naissance|date:"d/m/Y" }}</span> à <span class="doc-valeur">{{ acte.epouse_lieu_naissance }}</span></p>
+        <p><strong>Profession :</strong> <span class="doc-valeur">{{ acte.epouse_profession|default:"—" }}</span> &nbsp; <strong>Nationalité :</strong> <span class="doc-valeur">{{ acte.epouse_nationalite }}</span></p>
+        <p><strong>Fille de :</strong> <span class="doc-valeur">{{ acte.epouse_nom_pere }}</span> et <span class="doc-valeur">{{ acte.epouse_nom_mere }}</span></p>
+        <p><strong>Adresse :</strong> <span class="doc-valeur">{{ acte.epouse_adresse }}</span></p>
+    </div>
+
+    <p class="doc-no-indent">
+        Célébré le <span class="doc-valeur">{{ acte.date_mariage|date:"d/m/Y" }}</span> à <span class="doc-valeur">{{ acte.lieu_mariage }}</span>.
+        Régime matrimonial : <span class="doc-valeur">{{ acte.get_regime_matrimonial_display }}</span>.
+    </p>
+
+    <p class="doc-no-indent">
+        Témoins : <span class="doc-valeur">{{ acte.temoin1_nom }} {{ acte.temoin1_prenom }}</span> et
+        <span class="doc-valeur">{{ acte.temoin2_nom }} {{ acte.temoin2_prenom }}</span>.
+    </p>
+
+    <p>
+        En foi de quoi, le présent acte de mariage est délivré pour servir et valoir ce que de droit.
+    </p>
+</div>
+
+{% include 'actes/partials/doc_pied.html' %}

@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Paramètres de la Mairie - Mairie de Lubumbashi{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="h4 mb-1"><i class="bi bi-gear-wide-connected me-2 text-primary"></i>Paramètres Système</h2>
+        <p class="text-muted mb-0">Configuration générale de l'Hôtel de Ville</p>
+    </div>
+    <a href="{% url 'parametres:modifier' %}" class="btn btn-primary">
+        <i class="bi bi-pencil-square me-2"></i>Modifier les Paramètres
+    </a>
+</div>
+
+<div class="row g-4">
+    <!-- Paramètres généraux -->
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-header bg-white">
+                <h5 class="mb-0 text-primary"><i class="bi bi-building me-2"></i>Informations Institutionnelles</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <span class="detail-label">Nom officiel de la Mairie</span>
+                    <div class="detail-value">{{ nom_mairie|default:"Hôtel de Ville de Lubumbashi" }}</div>
+                </div>
+                <div class="mb-3">
+                    <span class="detail-label">Ville</span>
+                    <div class="detail-value">{{ ville|default:"Lubumbashi" }}</div>
+                </div>
+                <div class="mb-3">
+                    <span class="detail-label">Province</span>
+                    <div class="detail-value">{{ province|default:"Haut-Katanga" }}</div>
+                </div>
+                <div class="mb-3">
+                    <span class="detail-label">Adresse Physique</span>
+                    <div class="detail-value">{{ adresse|default:"Non configurée" }}</div>
+                </div>
+                <div class="mb-0">
+                    <span class="detail-label">Téléphone de contact</span>
+                    <div class="detail-value">{{ telephone|default:"Non configuré" }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Éléments d'authentification des documents -->
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-header bg-white">
+                <h5 class="mb-0 text-primary"><i class="bi bi-patch-check me-2"></i>Sceaux & Signatures</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-4 border-end">
+                        <span class="detail-label d-block mb-2">Logo</span>
+                        {% if logo_mairie %}
+                        <img src="{{ logo_mairie }}" alt="Logo" class="img-fluid rounded mb-2" style="max-height: 80px;">
+                        {% else %}
+                        <div class="bg-light rounded p-3 mb-2 d-flex align-items-center justify-content-center" style="height: 80px;">
+                            <i class="bi bi-image text-muted fs-3"></i>
+                        </div>
+                        {% endif %}
+                        <small class="text-muted d-block">Logo Officiel</small>
+                    </div>
+                    <div class="col-4 border-end">
+                        <span class="detail-label d-block mb-2">Signature</span>
+                        {% if signature_bourgmestre %}
+                        <img src="{{ signature_bourgmestre }}" alt="Signature" class="img-fluid rounded mb-2" style="max-height: 80px;">
+                        {% else %}
+                        <div class="bg-light rounded p-3 mb-2 d-flex align-items-center justify-content-center" style="height: 80px;">
+                            <i class="bi bi-pen text-muted fs-3"></i>
+                        </div>
+                        {% endif %}
+                        <small class="text-muted d-block">Bourgmestre</small>
+                    </div>
+                    <div class="col-4">
+                        <span class="detail-label d-block mb-2">Tampon</span>
+                        {% if tampon_mairie %}
+                        <img src="{{ tampon_mairie }}" alt="Tampon" class="img-fluid rounded mb-2" style="max-height: 80px;">
+                        {% else %}
+                        <div class="bg-light rounded p-3 mb-2 d-flex align-items-center justify-content-center" style="height: 80px;">
+                            <i class="bi bi-stamp text-muted fs-3"></i>
+                        </div>
+                        {% endif %}
+                        <small class="text-muted d-block">Tampon Mairie</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

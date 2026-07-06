@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ citoyen.nom_complet }} - Mairie de Lubumbashi{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="h4 mb-1"><i class="bi bi-person-vcard-fill me-2 text-primary"></i>Fiche Citoyen</h2>
+        <p class="text-muted mb-0">Détail du dossier civil</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{% url 'citoyens:modifier' citoyen.pk %}" class="btn btn-outline-primary"><i class="bi bi-pencil-square me-1"></i>Modifier</a>
+        <a href="{% url 'citoyens:supprimer' citoyen.pk %}" class="btn btn-outline-danger"><i class="bi bi-trash3 me-1"></i>Supprimer</a>
+        <a href="{% url 'citoyens:liste' %}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Retour</a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Identité -->
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white">
+                <h6 class="fw-bold mb-0 text-primary"><i class="bi bi-person-fill me-2"></i>Identité</h6>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <span class="detail-label">Numéro Unique</span>
+                        <div class="detail-value"><span class="badge bg-primary fs-6">{{ citoyen.numero_unique }}</span></div>
+                    </div>
+                    <div class="col-md-4">
+                        <span class="detail-label">Nom</span>
+                        <div class="detail-value">{{ citoyen.nom }}</div>
+                    </div>
+                    <div class="col-md-4">
+                        <span class="detail-label">Postnom</span>
+                        <div class="detail-value">{{ citoyen.postnom }}</div>
+                    </div>
+                    <div class="col-md-4">
+                        <span class="detail-label">Prénom</span>
+                        <div class="detail-value">{{ citoyen.prenom }}</div>
+                    </div>
+                    <div class="col-md-4">
+                        <span class="detail-label">Sexe</span>
+                        <div class="detail-value">{{ citoyen.get_sexe_display }}</div>
+                    </div>
+                    <div class="col-md-4">
+                        <span class="detail-label">État Civil</span>
+                        <div class="detail-value">{{ citoyen.get_etat_civil_display }}</div>
+                    </div>
+                    <div class="col-md-4">
+                        <span class="detail-label">Date de Naissance</span>
+                        <div class="detail-value">{{ citoyen.date_naissance|date:"d/m/Y" }}</div>
+                    </div>
+                    <div class="col-md-4">
+                        <span class="detail-label">Lieu de Naissance</span>
+                        <div class="detail-value">{{ citoyen.lieu_naissance }}</div>
+                    </div>
+                    <div class="col-md-4">
+                        <span class="detail-label">Nationalité</span>
+                        <div class="detail-value">{{ citoyen.nationalite|default:"—" }}</div>
+                    </div>
+                    <div class="col-md-4">
+                        <span class="detail-label">Profession</span>
+                        <div class="detail-value">{{ citoyen.profession|default:"—" }}</div>
+                    </div>
+                    <div class="col-md-4">
+                        <span class="detail-label">Téléphone</span>
+                        <div class="detail-value">{{ citoyen.telephone }}</div>
+                    </div>
+                    <div class="col-md-4">
+                        <span class="detail-label">Email</span>
+                        <div class="detail-value">{{ citoyen.email|default:"—" }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo + Filiation -->
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 mb-3">
+            <div class="card-header bg-white">
+                <h6 class="fw-bold mb-0 text-primary"><i class="bi bi-camera-fill me-2"></i>Photo</h6>
+            </div>
+            <div class="card-body text-center">
+                {% if citoyen.photo %}
+                <img src="{{ citoyen.photo.url }}" class="img-fluid rounded" alt="Photo" style="max-height:200px;">
+                {% else %}
+                <div class="bg-light rounded d-flex align-items-center justify-content-center mx-auto" style="width:150px;height:150px;">
+                    <i class="bi bi-person-fill text-muted" style="font-size: 4rem;"></i>
+                </div>
+                <small class="text-muted mt-2 d-block">Aucune photo disponible</small>
+                {% endif %}
+            </div>
+        </div>
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white">
+                <h6 class="fw-bold mb-0 text-primary"><i class="bi bi-diagram-3-fill me-2"></i>Filiation</h6>
+            </div>
+            <div class="card-body">
+                <span class="detail-label">Nom du Père</span>
+                <div class="detail-value">{{ citoyen.nom_pere }}</div>
+                <span class="detail-label">Nom de la Mère</span>
+                <div class="detail-value mb-0">{{ citoyen.nom_mere }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Adresse -->
+    <div class="col-12">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white">
+                <h6 class="fw-bold mb-0 text-primary"><i class="bi bi-geo-alt-fill me-2"></i>Adresse de Résidence</h6>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <span class="detail-label">Commune</span>
+                        <div class="detail-value">{{ citoyen.commune|default:"—" }}</div>
+                    </div>
+                    <div class="col-md-3">
+                        <span class="detail-label">Quartier</span>
+                        <div class="detail-value">{{ citoyen.quartier|default:"—" }}</div>
+                    </div>
+                    <div class="col-md-3">
+                        <span class="detail-label">Avenue</span>
+                        <div class="detail-value">{{ citoyen.avenue|default:"—" }}</div>
+                    </div>
+                    <div class="col-md-3">
+                        <span class="detail-label">N° Maison</span>
+                        <div class="detail-value">{{ citoyen.numero_maison|default:"—" }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

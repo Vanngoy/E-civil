@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Nouvelle attestation de résidence - Mairie de Lubumbashi{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-info text-white d-flex align-items-center justify-content-between">
+                <h5 class="mb-0"><i class="bi bi-house-door-fill me-2"></i>Créer une attestation de résidence</h5>
+                <a href="{% url 'actes:liste_residences' %}" class="btn btn-sm btn-outline-light">
+                    <i class="bi bi-arrow-left me-1"></i>Retour
+                </a>
+            </div>
+            <div class="card-body p-4">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-info btn-lg text-white">
+                            <i class="bi bi-check-circle-fill me-2"></i>Enregistrer l'attestation
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

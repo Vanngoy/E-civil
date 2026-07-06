@@ -1,0 +1,38 @@
+{% include 'actes/partials/doc_entete.html' %}
+
+<h1 class="doc-titre">Acte de Naissance</h1>
+
+<div class="doc-corps">
+    <p>
+        Je soussigné(e) <span class="doc-valeur">{{ agent_nom }}</span>, Officier de l'État Civil
+        du <span class="doc-valeur">{{ nom_mairie|default:"Hôtel de Ville de Lubumbashi" }}</span>,
+        certifie que le(la) nommé(e) :
+    </p>
+
+    <div class="doc-section">
+        <p><strong>Nom :</strong> <span class="doc-valeur">{{ acte.nom }}</span></p>
+        <p><strong>Postnom :</strong> <span class="doc-valeur">{{ acte.postnom }}</span></p>
+        <p><strong>Prénom :</strong> <span class="doc-valeur">{{ acte.prenom }}</span></p>
+        <p><strong>Sexe :</strong> <span class="doc-valeur">{{ acte.get_sexe_display }}</span></p>
+        <p><strong>Né(e) le :</strong> <span class="doc-valeur">{{ acte.date_naissance|date:"d/m/Y" }}</span>{% if acte.heure_naissance %} à <span class="doc-valeur">{{ acte.heure_naissance|time:"H:i" }}</span>{% endif %} à <span class="doc-valeur">{{ acte.lieu_naissance }}</span></p>
+        <p><strong>Fils/Fille de :</strong> <span class="doc-valeur">{{ acte.nom_pere }}</span> et <span class="doc-valeur">{{ acte.nom_mere }}</span></p>
+        <p><strong>Profession du père :</strong> <span class="doc-valeur">{{ acte.profession_pere|default:"—" }}</span></p>
+        <p><strong>Profession de la mère :</strong> <span class="doc-valeur">{{ acte.profession_mere|default:"—" }}</span></p>
+        <p><strong>Nationalité des parents :</strong> <span class="doc-valeur">{{ acte.nationalite_parents }}</span></p>
+    </div>
+
+    <p class="doc-no-indent">
+        A été déclaré(e) par <span class="doc-valeur">{{ acte.declarant }}</span> ({{ acte.lien_declarant }})
+        le <span class="doc-valeur">{{ acte.date_declaration|date:"d/m/Y" }}</span>.
+    </p>
+
+    {% if acte.observations %}
+    <p class="doc-no-indent">Observations : <span class="doc-valeur">{{ acte.observations }}</span></p>
+    {% endif %}
+
+    <p>
+        En foi de quoi, le présent acte de naissance est délivré pour servir et valoir ce que de droit.
+    </p>
+</div>
+
+{% include 'actes/partials/doc_pied.html' %}

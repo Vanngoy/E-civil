@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Acte de mariage {{ acte.numero }} - E-civil{% endblock %}
+
+{% block extra_css %}
+<link href="{% static 'css/acte-document.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+{% include 'actes/partials/document_view.html' %}
+{% endblock %}

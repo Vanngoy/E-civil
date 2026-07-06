@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}E-civil — État Civil{% endblock %}</title>
+    <script>
+        (function () {
+            var theme = localStorage.getItem('ecivil-theme');
+            if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        })();
+    </script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="{% static 'css/style.css' %}?v=6" rel="stylesheet">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% if user.is_authenticated %}
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-name"><span class="brand-e">E-</span><span class="brand-civil">civil</span></span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="{% url 'actes:tableau_de_bord' %}"
+                   class="nav-item {% if request.resolver_match.url_name == 'tableau_de_bord' %}active{% endif %}">
+                    <i class="bi bi-grid-1x2"></i>
+                    <span>Tableau de bord</span>
+                </a>
+                <a href="{% url 'citoyens:liste' %}"
+                   class="nav-item {% if request.resolver_match.namespace == 'citoyens' %}active{% endif %}">
+                    <i class="bi bi-people"></i>
+                    <span>Citoyens</span>
+                </a>
+                <a href="{% url 'actes:liste_naissances' %}"
+                   class="nav-item {% if request.resolver_match.url_name == 'liste_naissances' or request.resolver_match.url_name == 'ajouter_naissance' or request.resolver_match.url_name == 'detail_naissance' %}active{% endif %}">
+                    <i class="bi bi-baby-carriage-fill"></i>
+                    <span>Naissances</span>
+                </a>
+                <a href="{% url 'actes:liste_residences' %}"
+                   class="nav-item {% if request.resolver_match.url_name == 'liste_residences' or request.resolver_match.url_name == 'ajouter_residence' or request.resolver_match.url_name == 'detail_residence' %}active{% endif %}">
+                    <i class="bi bi-house-door"></i>
+                    <span>Résidences</span>
+                </a>
+                <a href="{% url 'actes:liste_deces' %}"
+                   class="nav-item {% if request.resolver_match.url_name == 'liste_deces' or request.resolver_match.url_name == 'ajouter_deces' or request.resolver_match.url_name == 'detail_deces' %}active{% endif %}">
+                    <i class="bi bi-heartbreak"></i>
+                    <span>Décès</span>
+                </a>
+                <a href="{% url 'actes:liste_mariages' %}"
+                   class="nav-item {% if request.resolver_match.url_name == 'liste_mariages' or request.resolver_match.url_name == 'ajouter_mariage' or request.resolver_match.url_name == 'detail_mariage' %}active{% endif %}">
+                    <i class="bi bi-suit-heart"></i>
+                    <span>Mariages</span>
+                </a>
+                <a href="{% url 'comptes:liste_agents' %}"
+                   class="nav-item {% if request.resolver_match.url_name == 'liste_agents' or request.resolver_match.url_name == 'creer_agent' %}active{% endif %}">
+                    <i class="bi bi-person-badge"></i>
+                    <span>Agents</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="{% url 'comptes:deconnexion' %}" class="nav-item nav-logout">
+                    <i class="bi bi-power"></i>
+                    <span>Déconnexion</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <header class="top-header">
+                <button class="sidebar-toggle d-lg-none" type="button" id="sidebarToggle" aria-label="Menu">
+                    <i class="bi bi-list"></i>
+                </button>
+                {% block topbar %}
+                <div class="search-wrap">
+                    <i class="bi bi-search"></i>
+                    <input type="text" class="search-input" placeholder="Rechercher un citoyen, un acte..." readonly onclick="window.location='{% url 'citoyens:liste' %}'">
+                </div>
+                <div class="top-header-actions">
+                    <button type="button" class="btn-theme-toggle" id="themeToggle" title="Mode clair / sombre" aria-label="Changer le thème">
+                        <i class="bi bi-moon-fill" id="themeIcon"></i>
+                    </button>
+                    <a href="{% url 'comptes:profil' %}" class="btn btn-header-secondary btn-pill">
+                        <i class="bi bi-person"></i>
+                        <span class="d-none d-md-inline">Profil</span>
+                    </a>
+                    <a href="{% url 'parametres:index' %}" class="btn btn-header-secondary btn-pill">
+                        <i class="bi bi-sliders"></i>
+                        <span class="d-none d-md-inline">Paramètres</span>
+                    </a>
+                    <a href="{% url 'citoyens:ajouter' %}" class="btn btn-primary btn-pill">
+                        <i class="bi bi-plus-lg"></i>
+                        <span>Ajouter</span>
+                    </a>
+                </div>
+                {% endblock %}
+            </header>
+
+            <div class="page-layout {% block page_layout_class %}{% endblock %}">
+                <div class="page-main animate-fade-in">
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show app-alert" role="alert">
+                                <i class="bi {% if message.tags == 'success' %}bi-check-circle-fill{% elif message.tags == 'danger' %}bi-exclamation-triangle-fill{% else %}bi-info-circle-fill{% endif %}"></i>
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    {% block content %}{% endblock %}
+                </div>
+
+                {% block right_panel %}{% endblock %}
+            </div>
+        </div>
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    {% else %}
+    {% block auth_content %}{% endblock %}
+    {% endif %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{% static 'js/main.js' %}?v=3"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

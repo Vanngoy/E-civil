@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page { size: A4; margin: 1.5cm 2cm; }
+        body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.6; color: #111; }
+        .doc-entete { text-align: center; margin-bottom: 20px; }
+        .doc-entete .doc-line { margin: 2px 0; font-size: 10pt; font-weight: bold; }
+        .doc-titre { text-align: center; font-size: 13pt; font-weight: bold; text-decoration: underline; text-transform: uppercase; margin: 20px 0 24px; }
+        .doc-corps { text-align: justify; }
+        .doc-corps p { margin-bottom: 10px; text-indent: 24px; }
+        .doc-corps .doc-no-indent { text-indent: 0; }
+        .doc-valeur { font-weight: bold; text-transform: uppercase; }
+        .doc-section { margin: 10px 0; padding-left: 10px; }
+        .doc-section p { text-indent: 0; margin-bottom: 4px; }
+        .doc-fait { text-align: right; margin: 30px 0; text-indent: 0 !important; }
+        .doc-signature { text-align: center; margin-top: 30px; }
+        .doc-signature-label { font-weight: bold; margin-bottom: 40px; }
+        .doc-signature-nom { font-weight: bold; }
+        .doc-numero-ref { text-align: right; font-size: 9pt; color: #555; margin-top: 20px; }
+        .doc-img-signature { max-height: 50px; }
+        .doc-img-tampon { max-height: 70px; }
+        .doc-drapeau { width: 70px; height: 45px; margin: 8px auto; background: #007fff; }
+    </style>
+</head>
+<body>
+{% include 'actes/residence/document_content.html' %}
+</body>
+</html>

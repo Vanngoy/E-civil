@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Mon Profil - Mairie de Lubumbashi{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-primary text-white text-center py-4">
+                <div class="mb-2">
+                    <i class="bi bi-person-badge-fill" style="font-size: 3rem;"></i>
+                </div>
+                <h4 class="mb-1 fw-bold">{{ agent.get_full_name|default:agent.username }}</h4>
+                <span class="badge bg-light text-primary">
+                    {% if agent.is_superuser %}Super-Administrateur{% else %}Officier d'État Civil{% endif %}
+                </span>
+            </div>
+            <div class="card-body p-4">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <span class="detail-label">Nom d'utilisateur</span>
+                        <div class="detail-value">{{ agent.username }}</div>
+                    </div>
+                    <div class="col-6">
+                        <span class="detail-label">Email</span>
+                        <div class="detail-value">{{ agent.email|default:"Non renseigné" }}</div>
+                    </div>
+                    <div class="col-6">
+                        <span class="detail-label">Prénom</span>
+                        <div class="detail-value">{{ agent.first_name|default:"—" }}</div>
+                    </div>
+                    <div class="col-6">
+                        <span class="detail-label">Nom</span>
+                        <div class="detail-value">{{ agent.last_name|default:"—" }}</div>
+                    </div>
+                    <div class="col-6">
+                        <span class="detail-label">Téléphone</span>
+                        <div class="detail-value">{{ agent.telephone|default:"—" }}</div>
+                    </div>
+                    <div class="col-6">
+                        <span class="detail-label">Date d'inscription</span>
+                        <div class="detail-value">{{ agent.date_joined|date:"d/m/Y" }}</div>
+                    </div>
+                    <div class="col-6">
+                        <span class="detail-label">Dernière connexion</span>
+                        <div class="detail-value">{{ agent.last_login|date:"d/m/Y H:i"|default:"Jamais" }}</div>
+                    </div>
+                    <div class="col-6">
+                        <span class="detail-label">Statut</span>
+                        <div class="detail-value">
+                            {% if agent.is_active %}
+                            <span class="badge bg-success">Actif</span>
+                            {% else %}
+                            <span class="badge bg-secondary">Inactif</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-white text-center">
+                <a href="{% url 'actes:tableau_de_bord' %}" class="btn btn-outline-primary">
+                    <i class="bi bi-arrow-left me-1"></i>Retour au Tableau de Bord
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

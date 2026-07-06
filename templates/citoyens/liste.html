@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}Liste des Citoyens - Mairie de Lubumbashi{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center page-header-block">
+    <div>
+        <h2>Registre des Citoyens</h2>
+        <p>{{ total }} citoyens enregistrés</p>
+    </div>
+    <a href="{% url 'citoyens:ajouter' %}" class="btn btn-primary btn-pill">
+        <i class="bi bi-person-plus-fill me-2"></i>Enregistrer un citoyen
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form method="get" class="row g-2 mb-3">
+            <div class="col-md-9">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" name="recherche" class="form-control border-start-0" placeholder="Rechercher par nom, numéro unique, téléphone..." value="{{ recherche }}">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary w-100"><i class="bi bi-funnel me-1"></i>Rechercher</button>
+            </div>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>N° Unique</th>
+                        <th>Nom complet</th>
+                        <th>Sexe</th>
+                        <th>Téléphone</th>
+                        <th>Commune</th>
+                        <th>Date d'enregistrement</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for citoyen in citoyens %}
+                    <tr>
+                        <td><span class="badge bg-primary">{{ citoyen.numero_unique }}</span></td>
+                        <td><strong>{{ citoyen.nom_complet }}</strong></td>
+                        <td>
+                            {% if citoyen.sexe == 'M' %}
+                            <i class="bi bi-gender-male text-primary"></i> M
+                            {% else %}
+                            <i class="bi bi-gender-female text-danger"></i> F
+                            {% endif %}
+                        </td>
+                        <td>{{ citoyen.telephone }}</td>
+                        <td>{{ citoyen.commune|default:"—" }}</td>
+                        <td>{{ citoyen.date_enregistrement|date:"d/m/Y" }}</td>
+                        <td>
+                            <a href="{% url 'citoyens:detail' citoyen.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye me-1"></i>Voir</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                            Aucun citoyen trouvé.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if citoyens.has_other_pages %}
+        <nav class="mt-3">
+            <ul class="pagination justify-content-center">
+                {% if citoyens.has_previous %}
+                <li class="page-item"><a class="page-link" href="?page={{ citoyens.previous_page_number }}{% if recherche %}&recherche={{ recherche }}{% endif %}"><i class="bi bi-chevron-left"></i> Précédent</a></li>
+                {% endif %}
+                <li class="page-item active"><span class="page-link">Page {{ citoyens.number }} / {{ citoyens.paginator.num_pages }}</span></li>
+                {% if citoyens.has_next %}
+                <li class="page-item"><a class="page-link" href="?page={{ citoyens.next_page_number }}{% if recherche %}&recherche={{ recherche }}{% endif %}">Suivant <i class="bi bi-chevron-right"></i></a></li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

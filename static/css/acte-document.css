@@ -1,0 +1,191 @@
+/* Styles document officiel — écran */
+.document-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.document-preview {
+    background: #e8ecf4;
+    padding: 2rem 1rem;
+    border-radius: var(--radius-md);
+    display: flex;
+    justify-content: center;
+}
+
+.official-document {
+    background: #fff;
+    color: #111;
+    width: 100%;
+    max-width: 780px;
+    min-height: 900px;
+    padding: 2.5rem 3rem;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.12);
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 13pt;
+    line-height: 1.65;
+}
+
+.doc-entete {
+    text-align: center;
+    margin-bottom: 1.75rem;
+}
+
+.doc-entete .doc-line {
+    margin: 0.15rem 0;
+    font-size: 11pt;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.doc-entete .doc-rdc {
+    font-size: 12pt;
+}
+
+.doc-entete .doc-bureau {
+    margin-top: 0.35rem;
+}
+
+.doc-drapeau {
+    width: 80px;
+    height: 52px;
+    margin: 0.6rem auto;
+    position: relative;
+    background: #007fff;
+    overflow: hidden;
+    border: 1px solid #ccc;
+}
+
+.doc-drapeau-bleu {
+    position: absolute;
+    top: 6px;
+    left: 10px;
+    width: 14px;
+    height: 14px;
+    background: #ffd700;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.doc-drapeau-diagonal {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom right, transparent 46%, #ce1126 46%, #ce1126 54%, transparent 54%);
+}
+
+.doc-titre {
+    text-align: center;
+    font-size: 14pt;
+    font-weight: 700;
+    text-decoration: underline;
+    text-transform: uppercase;
+    margin: 1.5rem 0 1.75rem;
+    letter-spacing: 0.06em;
+}
+
+.doc-corps {
+    text-align: justify;
+    margin-bottom: 2rem;
+}
+
+.doc-corps p {
+    margin-bottom: 1rem;
+    text-indent: 2rem;
+}
+
+.doc-corps p.doc-no-indent {
+    text-indent: 0;
+}
+
+.doc-valeur {
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.doc-section {
+    margin: 1rem 0;
+    padding-left: 1rem;
+}
+
+.doc-section p {
+    text-indent: 0;
+    margin-bottom: 0.35rem;
+}
+
+.doc-pied {
+    margin-top: 2.5rem;
+}
+
+.doc-fait {
+    text-align: right;
+    margin-bottom: 2.5rem;
+    text-indent: 0 !important;
+}
+
+.doc-signature {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.doc-signature-label {
+    font-weight: 700;
+    margin-bottom: 2rem;
+    text-indent: 0 !important;
+}
+
+.doc-signature-nom {
+    font-weight: 700;
+    text-indent: 0 !important;
+}
+
+.doc-numero-ref {
+    text-align: right;
+    font-size: 10pt;
+    color: #555;
+    margin-top: 2rem;
+    text-indent: 0 !important;
+}
+
+.doc-img-signature {
+    max-height: 60px;
+    margin: 0.5rem auto;
+    display: block;
+}
+
+.doc-img-tampon {
+    max-height: 80px;
+    margin: 0.5rem auto;
+    display: block;
+}
+
+[data-theme="dark"] .document-preview {
+    background: #1e2433;
+}
+
+[data-theme="dark"] .official-document {
+    background: #fff;
+    color: #111;
+}
+
+@media print {
+    .document-toolbar,
+    .sidebar,
+    .top-header,
+    .app-footer,
+    .sidebar-overlay {
+        display: none !important;
+    }
+    .main-area {
+        margin-left: 0 !important;
+    }
+    .document-preview {
+        background: none;
+        padding: 0;
+    }
+    .official-document {
+        box-shadow: none;
+        max-width: 100%;
+    }
+}

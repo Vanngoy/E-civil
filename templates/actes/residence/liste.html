@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Registre des Résidences - Mairie de Lubumbashi{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center page-header-block">
+    <div>
+        <h2>Attestations de Résidence</h2>
+        <p>{{ total }} attestation{{ total|pluralize }} enregistrée{{ total|pluralize }}</p>
+    </div>
+    <a href="{% url 'actes:ajouter_residence' %}" class="btn btn-primary btn-pill"><i class="bi bi-plus-lg me-2"></i>Nouvelle Attestation</a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form method="get" class="row g-2 mb-3">
+            <div class="col-md-9">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" name="recherche" class="form-control border-start-0" placeholder="Rechercher par numéro, nom..." value="{{ recherche }}">
+                </div>
+            </div>
+            <div class="col-md-3"><button type="submit" class="btn btn-primary w-100"><i class="bi bi-funnel me-1"></i>Rechercher</button></div>
+        </form>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr><th>N° Attestation</th><th>Nom complet</th><th>Commune</th><th>Motif</th><th>Date création</th><th></th></tr>
+                </thead>
+                <tbody>
+                    {% for acte in actes %}
+                    <tr>
+                        <td><span class="badge bg-info">{{ acte.numero }}</span></td>
+                        <td><strong>{{ acte.nom }} {{ acte.postnom }} {{ acte.prenom }}</strong></td>
+                        <td>{{ acte.commune|default:"—" }}</td>
+                        <td><small class="text-muted">{{ acte.motif_delivrance|truncatewords:8 }}</small></td>
+                        <td>{{ acte.date_creation|date:"d/m/Y" }}</td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <a href="{% url 'actes:detail_residence' acte.pk %}" class="btn btn-outline-primary" title="Voir"><i class="bi bi-eye"></i></a>
+                                <a href="{% url 'actes:imprimer_residence' acte.pk %}?download=1" class="btn btn-outline-secondary" title="Télécharger PDF"><i class="bi bi-file-earmark-pdf"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="6" class="text-center text-muted py-4"><i class="bi bi-inbox fs-1 d-block mb-2"></i>Aucune attestation de résidence.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% if actes.has_other_pages %}
+        <nav class="mt-3"><ul class="pagination justify-content-center">
+            {% if actes.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ actes.previous_page_number }}{% if recherche %}&recherche={{ recherche }}{% endif %}"><i class="bi bi-chevron-left"></i></a></li>{% endif %}
+            <li class="page-item active"><span class="page-link">{{ actes.number }} / {{ actes.paginator.num_pages }}</span></li>
+            {% if actes.has_next %}<li class="page-item"><a class="page-link" href="?page={{ actes.next_page_number }}{% if recherche %}&recherche={{ recherche }}{% endif %}"><i class="bi bi-chevron-right"></i></a></li>{% endif %}
+        </ul></nav>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

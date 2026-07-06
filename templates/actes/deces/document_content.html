@@ -1,0 +1,48 @@
+{% include 'actes/partials/doc_entete.html' %}
+
+<h1 class="doc-titre">Attestation de Décès</h1>
+
+<div class="doc-corps">
+    <p>
+        Je soussigné(e) <span class="doc-valeur">{{ agent_nom }}</span>, Officier de l'État Civil
+        du <span class="doc-valeur">{{ nom_mairie|default:"Hôtel de Ville de Lubumbashi" }}</span>,
+        atteste par la présente que le(la) nommé(e) :
+    </p>
+
+    <div class="doc-section">
+        <p><strong>Nom :</strong> <span class="doc-valeur">{{ acte.nom }}</span></p>
+        <p><strong>Postnom :</strong> <span class="doc-valeur">{{ acte.postnom }}</span></p>
+        <p><strong>Prénom :</strong> <span class="doc-valeur">{{ acte.prenom }}</span></p>
+        <p><strong>Sexe :</strong> <span class="doc-valeur">{{ acte.get_sexe_display }}</span></p>
+        <p><strong>Né(e) le :</strong> <span class="doc-valeur">{{ acte.date_naissance|date:"d/m/Y" }}</span> à <span class="doc-valeur">{{ acte.lieu_naissance }}</span></p>
+        <p><strong>Fils/Fille de :</strong> <span class="doc-valeur">{{ acte.nom_pere }} (+)</span> et de <span class="doc-valeur">{{ acte.nom_mere }} (+)</span></p>
+        <p><strong>Profession :</strong> <span class="doc-valeur">{{ acte.profession|default:"—" }}</span></p>
+        <p><strong>État civil :</strong> <span class="doc-valeur">{{ acte.get_etat_civil_display }}</span></p>
+        <p><strong>Nationalité :</strong> <span class="doc-valeur">{{ acte.nationalite }}</span></p>
+    </div>
+
+    <p class="doc-no-indent">
+        <strong>EST DÉCÉDÉ(E)</strong> à <span class="doc-valeur">{{ acte.lieu_deces|upper }}</span>,
+        le <span class="doc-valeur">{{ acte.date_deces|date:"d/m/Y" }}</span>{% if acte.heure_deces %} à <span class="doc-valeur">{{ acte.heure_deces|time:"H:i" }}</span>{% endif %}.
+    </p>
+
+    <p class="doc-no-indent">
+        Cause du décès : <span class="doc-valeur">{{ acte.cause_deces }}</span>
+    </p>
+
+    {% if acte.lieu_inhumation %}
+    <p class="doc-no-indent">
+        Lieu d'inhumation : <span class="doc-valeur">{{ acte.lieu_inhumation }}</span>
+    </p>
+    {% endif %}
+
+    <p class="doc-no-indent">
+        Déclaré par <span class="doc-valeur">{{ acte.declarant }}</span> ({{ acte.lien_defunt }}).
+    </p>
+
+    <p>
+        En foi de quoi, la présente attestation de décès est délivrée pour servir et valoir ce que de droit.
+    </p>
+</div>
+
+{% include 'actes/partials/doc_pied.html' %}

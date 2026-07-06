@@ -1,0 +1,11 @@
+Django
+django-crispy-forms
+crispy-bootstrap5
+django-filter
+Pillow
+qrcode
+xhtml2pdf
+reportlab
+django-import-export
+openpyxl
+python-dotenv

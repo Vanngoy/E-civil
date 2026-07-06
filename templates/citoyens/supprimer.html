@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Supprimer {{ citoyen.nom_complet }} - Mairie de Lubumbashi{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-danger text-white text-center py-3">
+                <i class="bi bi-exclamation-triangle-fill fs-1 d-block mb-2"></i>
+                <h5 class="mb-0">Confirmation de suppression</h5>
+            </div>
+            <div class="card-body p-4 text-center">
+                <p class="mb-1">Vous êtes sur le point de supprimer le citoyen :</p>
+                <h4 class="text-danger fw-bold">{{ citoyen.nom_complet }}</h4>
+                <p class="text-muted small">N° {{ citoyen.numero_unique }}</p>
+                <div class="alert alert-warning border-0 mt-3">
+                    <i class="bi bi-info-circle-fill me-1"></i>
+                    Cette action est <strong>irréversible</strong>. Tous les actes associés à ce citoyen seront également supprimés.
+                </div>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex gap-2 justify-content-center mt-4">
+                        <a href="{% url 'citoyens:detail' citoyen.pk %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-circle me-1"></i>Annuler
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash3 me-1"></i>Confirmer la suppression
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

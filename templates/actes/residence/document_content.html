@@ -1,0 +1,41 @@
+{% include 'actes/partials/doc_entete.html' %}
+
+<h1 class="doc-titre">Attestation de Résidence</h1>
+
+<div class="doc-corps">
+    <p>
+        Je soussigné(e) <span class="doc-valeur">{{ agent_nom }}</span>, Officier de l'État Civil
+        du <span class="doc-valeur">{{ nom_mairie|default:"Hôtel de Ville de Lubumbashi" }}</span>,
+        atteste par la présente que le(la) nommé(e) :
+    </p>
+
+    <div class="doc-section">
+        <p><strong>Nom :</strong> <span class="doc-valeur">{{ acte.nom }}</span></p>
+        <p><strong>Postnom :</strong> <span class="doc-valeur">{{ acte.postnom }}</span></p>
+        <p><strong>Prénom :</strong> <span class="doc-valeur">{{ acte.prenom }}</span></p>
+        <p><strong>Né(e) le :</strong> <span class="doc-valeur">{{ acte.date_naissance|date:"d/m/Y" }}</span> à <span class="doc-valeur">{{ acte.lieu_naissance }}</span></p>
+        <p><strong>Profession :</strong> <span class="doc-valeur">{{ acte.profession|default:"—" }}</span></p>
+        <p><strong>État civil :</strong> <span class="doc-valeur">{{ acte.get_etat_civil_display }}</span></p>
+        <p><strong>Nationalité :</strong> <span class="doc-valeur">{{ acte.nationalite }}</span></p>
+    </div>
+
+    <p class="doc-no-indent">
+        Réside actuellement à l'adresse suivante :
+        <span class="doc-valeur">
+            {{ acte.numero_maison }}{% if acte.avenue %}, {{ acte.avenue.nom }}{% endif %}{% if acte.quartier %}, {{ acte.quartier.nom }}{% endif %}{% if acte.commune %}, {{ acte.commune.nom }}{% endif %}, {{ acte.ville }}, {{ acte.province }}
+        </span>
+        {% if acte.duree_residence %}depuis <span class="doc-valeur">{{ acte.duree_residence }}</span>.{% else %}.{% endif %}
+    </p>
+
+    {% if acte.motif_delivrance %}
+    <p class="doc-no-indent">
+        Motif de délivrance : <span class="doc-valeur">{{ acte.motif_delivrance }}</span>
+    </p>
+    {% endif %}
+
+    <p>
+        En foi de quoi, la présente attestation lui est délivrée pour servir et valoir ce que de droit.
+    </p>
+</div>
+
+{% include 'actes/partials/doc_pied.html' %}
